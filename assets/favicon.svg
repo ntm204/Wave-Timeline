@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Circular seal background -->
+  <circle cx="32" cy="32" r="30" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6" />
+
+  <!-- Subtle distant sun / horizon arc -->
+  <circle cx="44" cy="20" r="6.5" fill="#e2e8f0" />
+
+  <!-- Main Japanese wave body (deep Prussian indigo) -->
+  <path
+    d="M4 44 C10 34, 16 20, 29 15 C38 11.5, 47 15, 49 23 C50.5 28.5, 45.5 33, 40.5 31.5 C36.5 30.3, 35.5 25.5, 39 23.5 C35 20.5, 28.5 22, 24.5 27.5 C20 33.5, 21.5 41.5, 29 44.5 C38 48, 50 43.5, 60 36 L60 52 C48 58.5, 18 60, 4 50 Z"
+    fill="#17346d"
+  />
+
+  <!-- Secondary mid-tone cobalt swell -->
+  <path
+    d="M6 48 C15 41, 24 44, 34 46.5 C44 49, 52 44.5, 59 40.5 L59 51 C48 58, 19 59.5, 6 50 Z"
+    fill="#2554a3"
+  />
+
+  <!-- Traditional seigaiha / fine wave flow lines -->
+  <path d="M12 43 C18 33, 25 23, 35 20" stroke="#93c5fd" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+  <path d="M16 46 C22 37, 29 29, 37 26.5" stroke="#93c5fd" stroke-width="1" stroke-linecap="round" opacity="0.55" />
+  <path d="M11 51 C21 47.5, 31 50.5, 42 50 C50 49.5, 55 46, 59 43.5" stroke="#bfdbfe" stroke-width="1.1" stroke-linecap="round" opacity="0.75" />
+
+  <!-- Ukiyo-e clawed foam crest -->
+  <path
+    d="M27 15.5 C33 11, 41 11, 46.5 15 C49.5 17.2, 51.5 21, 50.5 24.5 C49.2 21.5, 47 20.5, 45.2 22.5 C46.8 25.5, 44.5 28.5, 41.5 27.5 C42.8 25, 41.5 23, 39.2 23.2 C37.2 20, 32.5 19.2, 28 21.5 C30 18.8, 29.5 17, 27 15.5 Z"
+    fill="#ffffff"
+  />
+
+  <!-- Foam claws & spray droplets -->
+  <path
+    d="M46.5 15 C49 12.5, 52.5 13.5, 53.5 16.5 C51.5 15.8, 50 16.5, 49.2 18 Z"
+    fill="#ffffff"
+  />
+  <path
+    d="M49.5 20.5 C52.5 19.5, 55 21.5, 54.5 24.5 C53 23, 51.2 22.8, 49.8 23.8 Z"
+    fill="#ffffff"
+  />
+  <circle cx="55.5" cy="18.5" r="1.1" fill="#17346d" />
+  <circle cx="52" cy="27.5" r="1" fill="#2554a3" />
+  <circle cx="46" cy="11.5" r="0.9" fill="#17346d" />
+
+  <!-- Crisp outer ring re-stroke to clip edges neatly -->
+  <circle cx="32" cy="32" r="30" stroke="#1e293b" stroke-width="1.6" />
+</svg>
