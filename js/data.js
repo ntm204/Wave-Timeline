@@ -1,0 +1,81 @@
+// Dữ liệu cho Wave Timeline:
+// - xNorm (0..1): vị trí ngang theo tỷ lệ chiều rộng timeline
+// - dir: hướng mọc lên ("up") hoặc xuống ("down") từ đường trục giữa
+// - hNorm: độ cao/sâu tương đối của thân cây
+window.TIMELINE_DATA = {
+  PROJECTS: [
+    // Left UP wave
+    { title: "ELASTIC SCROLL", type: "experiment", xNorm: 0.012, dir: "up", hNorm: 0.08 },
+    { title: "TYPE SPECIMEN", type: "experiment", xNorm: 0.029, dir: "up", hNorm: 0.25 },
+    { title: "PULL TO REFRESH", type: "experiment", xNorm: 0.045, dir: "up", hNorm: 0.42 },
+    { title: "BANKING ONBOARDING", type: "case-study", xNorm: 0.068, dir: "up", hNorm: 0.52 },
+    { title: "MAGNETIC DOCK", type: "experiment", xNorm: 0.08, dir: "up", hNorm: 0.74 },
+    { title: "GIG POSTER SERIES", type: "experiment", xNorm: 0.098, dir: "up", hNorm: 0.61 },
+    { title: "ZINE COVER STUDIES", type: "experiment", xNorm: 0.118, dir: "up", hNorm: 0.92 },
+    { title: "TRANSIT TICKETING", type: "case-study", xNorm: 0.146, dir: "up", hNorm: 0.58 },
+    { title: "LIQUID TAB BAR", type: "experiment", xNorm: 0.168, dir: "up", hNorm: 1.08 },
+    { title: "ALBUM ART GRID", type: "experiment", xNorm: 0.186, dir: "up", hNorm: 0.77 },
+    { title: "NOISE GRADIENT", type: "experiment", xNorm: 0.215, dir: "up", hNorm: 0.96 },
+    { title: "WAYFINDING SIGNAGE", type: "experiment", xNorm: 0.248, dir: "up", hNorm: 0.54 },
+    { title: "COLLABORATIVE CANVAS", type: "case-study", xNorm: 0.272, dir: "up", hNorm: 0.43 },
+    { title: "RUBBER BAND MODAL", type: "experiment", xNorm: 0.295, dir: "up", hNorm: 0.68 },
+    { title: "FESTIVAL IDENTITY", type: "experiment", xNorm: 0.326, dir: "up", hNorm: 0.31 },
+
+    // Middle DOWN wave
+    { title: "MUSIC STREAMING", type: "case-study", xNorm: 0.364, dir: "down", hNorm: 0.31 },
+    { title: "HOVER LENS GALLERY", type: "experiment", xNorm: 0.38, dir: "down", hNorm: 0.12 },
+    { title: "RISOGRAPH CALENDAR", type: "experiment", xNorm: 0.398, dir: "down", hNorm: 0.21 },
+    { title: "MORPHING PLAY BUTTON", type: "experiment", xNorm: 0.415, dir: "down", hNorm: 0.46 },
+    { title: "KINETIC TYPE INTRO", type: "experiment", xNorm: 0.44, dir: "down", hNorm: 0.4 },
+    { title: "HEALTH WIDGETS", type: "case-study", xNorm: 0.464, dir: "down", hNorm: 0.52 },
+    { title: "BOOK JACKET SET", type: "experiment", xNorm: 0.49, dir: "down", hNorm: 0.59 },
+    { title: "INERTIA MAP PINS", type: "experiment", xNorm: 0.513, dir: "down", hNorm: 1.08 },
+    { title: "VOICE WAVEFORM", type: "experiment", xNorm: 0.543, dir: "down", hNorm: 0.89 },
+    { title: "BRAND REFRESH", type: "experiment", xNorm: 0.565, dir: "down", hNorm: 0.76 },
+    { title: "DESIGN SYSTEM DOCS", type: "case-study", xNorm: 0.596, dir: "down", hNorm: 1.02 },
+    { title: "DRAGGABLE TIMELINE", type: "experiment", xNorm: 0.615, dir: "down", hNorm: 0.67 },
+    { title: "EXHIBITION CATALOGUE", type: "experiment", xNorm: 0.643, dir: "down", hNorm: 0.31 },
+    { title: "SPATIAL MENU", type: "experiment", xNorm: 0.674, dir: "down", hNorm: 0.72 },
+    { title: "GESTURE EDITOR", type: "experiment", xNorm: 0.718, dir: "down", hNorm: 0.36 },
+
+    // Sparse Right UP wave
+    { title: "PACKAGING LABELS", type: "experiment", xNorm: 0.805, dir: "up", hNorm: 0.42 },
+    { title: "REMOTE CURSORS", type: "case-study", xNorm: 0.88, dir: "up", hNorm: 0.57 },
+    { title: "CURSOR TRAIL", type: "experiment", xNorm: 0.925, dir: "up", hNorm: 1.04 },
+    { title: "AMBIENT CLOCK FACE", type: "experiment", xNorm: 0.985, dir: "up", hNorm: 0.86 },
+  ],
+
+  // Danh sách ảnh cưới studio Việt Nam (dùng tạm cho đến khi thay ảnh thật)
+  WEDDING_PHOTOS: [
+    "https://mimosawedding.vn/wp-content/uploads/2023/09/concept-anh-cuoi-dep-2023-1.jpg",
+    "https://mimosawedding.vn/wp-content/uploads/2024/07/Concept-tu-nhien-2.jpg",
+    "https://mimosawedding.vn/wp-content/uploads/2026/11/DSC09489-Copy.jpg",
+    "https://mimosawedding.vn/wp-content/uploads/2026/10/NHO09352-Copy.jpg",
+    "https://mimosawedding.vn/wp-content/uploads/2026/09/58-Copy.jpg",
+    "https://mimosawedding.vn/wp-content/uploads/2026/10/DSC07064-Copy.jpg",
+    "https://mimosawedding.vn/wp-content/uploads/2026/04/61-Copy.jpg",
+    "https://mimosawedding.vn/wp-content/uploads/2025/12/concept-ngoi-nha-hanh-phuc-51.jpg",
+    "https://mimosawedding.vn/wp-content/uploads/2025/10/album-han-quoc-santorini-4.jpg",
+    "https://mimosawedding.vn/wp-content/uploads/2025/10/album-studio-han-quoc-2025-6.jpg",
+    "https://mimosawedding.vn/wp-content/uploads/2025/08/tinh-ca-ha-thanh-33.jpg",
+    "https://mimosawedding.vn/wp-content/uploads/2025/07/concept-xe-co-dien-thanh-lich-44.jpg",
+    "https://mimosawedding.vn/wp-content/uploads/2026/11/DSC09441_3-Copy.jpg",
+    "https://mimosawedding.vn/wp-content/uploads/2026/11/IMG_5286-Copy.jpg",
+    "https://mimosawedding.vn/wp-content/uploads/2026/10/NHO08819-Copy.jpg",
+    "https://mimosawedding.vn/wp-content/uploads/2026/10/DSC06458-Copy.jpg",
+    "https://tonywedding.vn/wp-content/uploads/2026/06/1.jpg",
+    "https://tonywedding.vn/wp-content/uploads/2026/06/2.jpg",
+    "https://tonywedding.vn/wp-content/uploads/2026/06/3.jpg",
+    "https://tonywedding.vn/wp-content/uploads/2026/06/4.jpg",
+    "https://tonywedding.vn/wp-content/uploads/2026/06/5.jpg",
+    "https://tonywedding.vn/wp-content/uploads/2026/06/6.jpg",
+    "https://tuart.net/wp-content/uploads/2025/05/z6619572389766_f3efcac53d50dc869a23510a0b76be3d.jpg",
+    "https://tuart.net/wp-content/uploads/2025/10/565628762_24796294930054298_6937525079033815225_n.jpg",
+    "https://tuart.net/wp-content/uploads/2025/09/511110419_698367559484682_1830509632483180958_n-1.jpg",
+    "https://tuart.net/wp-content/uploads/2025/05/z6626811207839_29c99ec85d2c6ce0b094ed785f3e5c70.jpg",
+    "https://tuart.net/wp-content/uploads/2023/06/346278044_1725976211201095_3353102125839743804_n.jpg",
+    "https://tuart.net/wp-content/uploads/2023/06/347602734_6985324934816129_2999936697460194698_n-1.jpg",
+    "https://tuart.net/wp-content/uploads/2023/06/350527637_978201736554445_6466796638231051309_n.jpg",
+    "https://tuart.net/wp-content/uploads/2023/08/362673985_3357298904488263_8680846570010993956_n-1.jpg",
+  ],
+};
