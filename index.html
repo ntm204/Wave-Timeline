@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wave Timeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="timeline-app">
+    <!-- Nút mở bảng chỉnh thông số ở góc trên bên phải -->
+    <aside class="timeline-controls" aria-label="Timeline settings">
+      <button
+        id="settingsToggleBtn"
+        class="timeline-controls__btn"
+        type="button"
+        aria-label="Timeline parameters"
+        aria-expanded="false"
+        aria-controls="settingsPopover"
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 4.5H13.5M4.5 8H11.5M6.5 11.5H9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div id="settingsPopover" class="timeline-panel" aria-hidden="true">
+        <div class="timeline-panel__header">
+          <span class="timeline-panel__title">PARAMETERS</span>
+          <button type="button" id="resetParamsBtn" class="timeline-panel__reset">RESET ↺</button>
+        </div>
+
+        <div class="timeline-panel__params">
+          <label class="timeline-slider">
+            <span class="timeline-slider__meta">
+              <span>SPREAD</span>
+              <span id="valSpread" class="timeline-slider__value">420</span>
+            </span>
+            <input id="paramSpread" class="timeline-slider__input" type="range" min="0" max="550" step="10" value="420" />
+          </label>
+
+          <label class="timeline-slider">
+            <span class="timeline-slider__meta">
+              <span>STRETCH</span>
+              <span id="valStretch" class="timeline-slider__value">36%</span>
+            </span>
+            <input id="paramStretch" class="timeline-slider__input" type="range" min="0" max="60" step="2" value="36" />
+          </label>
+
+          <label class="timeline-slider">
+            <span class="timeline-slider__meta">
+              <span>WAVE HEIGHT</span>
+              <span id="valWaveHeight" class="timeline-slider__value">245</span>
+            </span>
+            <input id="paramWaveHeight" class="timeline-slider__input" type="range" min="120" max="270" step="5" value="245" />
+          </label>
+
+          <label class="timeline-slider">
+            <span class="timeline-slider__meta">
+              <span>DIM OPACITY</span>
+              <span id="valDimOpacity" class="timeline-slider__value">0.16</span>
+            </span>
+            <input id="paramDimOpacity" class="timeline-slider__input" type="range" min="0.06" max="0.6" step="0.02" value="0.16" />
+          </label>
+
+          <label class="timeline-slider">
+            <span class="timeline-slider__meta">
+              <span>IMAGE SIZE</span>
+              <span id="valImageSize" class="timeline-slider__value">145</span>
+            </span>
+            <input id="paramImageSize" class="timeline-slider__input" type="range" min="90" max="240" step="5" value="145" />
+          </label>
+        </div>
+
+        <div class="timeline-panel__divider" role="separator"></div>
+
+        <div class="timeline-panel__section">
+          <span class="timeline-panel__label">FILTER</span>
+          <div class="timeline-chips" role="group" aria-label="Filter items">
+            <button type="button" class="timeline-chips__item is-active" data-filter="all">ALL</button>
+            <button type="button" class="timeline-chips__item" data-filter="case-study">CASE STUDY</button>
+            <button type="button" class="timeline-chips__item" data-filter="experiment">EXPERIMENT</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Vùng timeline chính cuộn ngang chứa trục giữa và các nhánh -->
+    <main id="timelineViewport" class="timeline-viewport" aria-label="Interactive wave timeline">
+      <div id="timelineCanvas" class="timeline-canvas">
+        <div class="timeline-canvas__axis" aria-hidden="true"></div>
+        <div id="nodesLayer" class="timeline-canvas__nodes"></div>
+      </div>
+    </main>
+
+    <!-- Khung hiển thị ảnh thuần ở chính giữa màn hình khi hover -->
+    <div id="centerPreview" class="timeline-preview" aria-hidden="true"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
