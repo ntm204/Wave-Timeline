@@ -1,0 +1,469 @@
+/* ==========================================================================
+   1. Design Tokens
+   ========================================================================== */
+:root {
+  /* Colors */
+  --color-bg: #ffffff;
+  --color-ink: #1a1a1a;
+  --color-ink-secondary: #444444;
+  --color-ink-muted: #9a9a9a;
+  --color-accent: #0b57ff;
+  --color-axis: #b8b8b8;
+  --color-axis-active: #777777;
+  --color-stem: #e6e6e6;
+  --color-border: #eaeaea;
+  --color-surface-subtle: #fafafa;
+
+  /* Typography */
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.22, 1.24, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --dur-node: 440ms;
+  --dur-fade: 320ms;
+
+  /* Layers */
+  --z-controls: 20;
+  --z-active-node: 25;
+  --z-preview: 30;
+  --z-panel: 40;
+
+  /* Dynamic Runtime Token */
+  --preview-size: 145px;
+}
+
+/* ==========================================================================
+   2. Base / Reset
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   3. App Shell & Viewport
+   ========================================================================== */
+.timeline-app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: var(--color-bg);
+}
+
+.timeline-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.timeline-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.timeline-canvas {
+  position: relative;
+  height: 100%;
+  min-width: 100%;
+}
+
+/* ==========================================================================
+   4. Controls & macOS-style Settings Panel
+   ========================================================================== */
+.timeline-controls {
+  position: fixed;
+  top: 20px;
+  right: 22px;
+  z-index: var(--z-controls);
+}
+
+.timeline-controls__btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  transition: border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.timeline-controls__btn svg {
+  transition: transform 260ms var(--ease-out);
+}
+
+.timeline-controls__btn:hover,
+.timeline-controls__btn[aria-expanded="true"] {
+  border-color: #c2c2c2;
+  color: var(--color-ink);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.timeline-controls__btn[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+
+.timeline-panel {
+  position: absolute;
+  top: 46px;
+  right: 0;
+  width: 244px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 13px 14px;
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.12),
+    0 4px 12px rgba(0, 0, 0, 0.05);
+  z-index: var(--z-panel);
+  transform-origin: calc(100% - 18px) -14px;
+  opacity: 0;
+  transform: scale(0.68);
+  pointer-events: none;
+  will-change: opacity, transform;
+  transition:
+    opacity 180ms ease,
+    transform 210ms var(--ease-in);
+}
+
+.timeline-panel.is-open {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  transition:
+    opacity 190ms ease-out,
+    transform 340ms var(--ease-spring);
+}
+
+.timeline-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.timeline-panel__title,
+.timeline-panel__label {
+  font-size: 9px;
+  letter-spacing: 0.09em;
+  color: var(--color-ink-muted);
+}
+
+.timeline-panel__label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.timeline-panel__reset {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-surface-subtle);
+  color: #555555;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.timeline-panel__reset:hover {
+  border-color: #bbbbbb;
+  color: var(--color-ink);
+}
+
+.timeline-panel__params {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timeline-panel__divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 12px 0 10px;
+}
+
+/* Sliders */
+.timeline-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.timeline-slider__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: #333333;
+}
+
+.timeline-slider__value {
+  color: var(--color-ink-muted);
+}
+
+.timeline-slider__input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: #e2e2e2;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.timeline-slider__input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  border: 1.5px solid var(--color-bg);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16);
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+
+.timeline-slider__input::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: var(--color-accent);
+}
+
+.timeline-slider__input::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  border: 1.5px solid var(--color-bg);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16);
+}
+
+/* Filter Chips */
+.timeline-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.timeline-chips__item {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.05em;
+  padding: 4px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-subtle);
+  color: #555555;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.timeline-chips__item:hover {
+  border-color: #c8c8c8;
+  color: var(--color-ink);
+}
+
+.timeline-chips__item.is-active {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-bg);
+}
+
+/* ==========================================================================
+   5. Timeline Axis & Wave Nodes
+   ========================================================================== */
+.timeline-canvas__axis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  background: var(--color-axis);
+  transform: translateY(-0.75px);
+  pointer-events: none;
+  transition: background-color 240ms ease;
+}
+
+.timeline-canvas.has-active .timeline-canvas__axis {
+  background: var(--color-axis-active);
+}
+
+.timeline-canvas__nodes {
+  position: absolute;
+  inset: 0;
+  transition: opacity 220ms ease;
+}
+
+.timeline-canvas__nodes.is-entering {
+  opacity: 0;
+}
+
+.timeline-node {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition:
+    transform var(--dur-node) var(--ease-out),
+    opacity var(--dur-fade) ease;
+}
+
+.timeline-node.is-active {
+  z-index: var(--z-active-node);
+}
+
+.timeline-node__stem {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  background: var(--color-stem);
+  will-change: transform;
+  transition:
+    background-color 220ms ease,
+    transform var(--dur-node) var(--ease-out);
+}
+
+.timeline-node__stem.is-up {
+  transform-origin: 50% 100%;
+}
+
+.timeline-node__stem.is-down {
+  transform-origin: 50% 0%;
+}
+
+.timeline-node.is-active .timeline-node__stem {
+  background: #111111;
+}
+
+.timeline-node__label {
+  position: absolute;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: -4px;
+  margin-left: -1.5px;
+  will-change: transform;
+  transition: transform var(--dur-node) var(--ease-out);
+}
+
+.timeline-node__dot {
+  width: 3px;
+  height: 3px;
+  margin-top: 4px;
+  border-radius: 0.5px;
+  background: var(--color-ink);
+  flex-shrink: 0;
+  transition: transform 220ms var(--ease-out), background-color 220ms ease;
+}
+
+.timeline-node.is-active .timeline-node__dot {
+  transform: scale(1.45);
+  background: #000000;
+}
+
+.timeline-node__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.timeline-node__title {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  padding: 1px 3px;
+  margin: -1px -3px;
+  border-radius: 1px;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.timeline-node.is-active .timeline-node__title {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.timeline-node__badge {
+  margin-top: 1px;
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  transition: color 180ms ease;
+}
+
+.timeline-node.is-active .timeline-node__badge {
+  color: var(--color-ink-secondary);
+}
+
+/* ==========================================================================
+   6. Center Image Preview
+   ========================================================================== */
+.timeline-preview {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate3d(-50%, -50%, 0) scale(0.96);
+  z-index: var(--z-preview);
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity, transform;
+  transition:
+    opacity 180ms ease,
+    transform 240ms var(--ease-out);
+}
+
+.timeline-preview.is-visible {
+  opacity: 1;
+  transform: translate3d(-50%, -50%, 0) scale(1);
+}
+
+.timeline-preview__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: var(--preview-size);
+  max-height: var(--preview-size);
+  object-fit: contain;
+  user-select: none;
+  transition:
+    max-width 220ms var(--ease-out),
+    max-height 220ms var(--ease-out);
+}
